@@ -44,7 +44,7 @@
 
 > [!NOTE]
 > Fork of [geronet1/FingerprintDoorbell](https://github.com/geronet1/FingerprintDoorbell), originally by [frickelzeugs](https://github.com/frickelzeugs/FingerprintDoorbell).
-> **New in 0.13.1:** the switches "Ignore touch ring" and "LED ring" are kept after a restart. 0.13.0 brought the new web interface (cards, tabs, light and dark mode), see the [changelog](#-changelog).
+> **New in 0.13.2:** own color and sequence for the ring light while "Ignore touch ring" is on. 0.13.1 keeps the switches "Ignore touch ring" and "LED ring" after a restart, 0.13.0 brought the new web interface (cards, tabs, light and dark mode), see the [changelog](#-changelog).
 
 ## 💡 How it works
 An ESP32 drives a Grow R503 fingerprint sensor next to your door:
@@ -424,6 +424,15 @@ Other changes:
 
 </details>
 
-### 0.13.1 · Touch ring and LED ring switches are kept after a restart (latest)
+<details>
+<summary><b>0.13.1</b> · Touch ring and LED ring switches are kept after a restart</summary>
+
 - **"Ignore touch ring"** is now saved on the device, no matter whether it is switched in the web interface, over MQTT or in Home Assistant. Before, every restart switched it off again. Without a connected wake-up wire of the touch ring the doorbell then waited for a touch signal that never came, so no finger was scanned until the switch was set again.
 - **"LED ring"** (idle light on/off, MQTT `ledRing`) is saved the same way. Night mode and the radar sensor still switch the idle light off on top of it, as before.
+
+</details>
+
+### 0.13.2 · Own color for the ring light while the touch ring is ignored (latest)
+- **Settings, LED ring & night mode**: new "Touch ring ignored: LED Color" and "LED Sequence" (off, on, breath, blink). This is the idle light while "Ignore touch ring" is on; before it was always blue. Default stays blue and on, so nothing changes without a new choice.
+- Useful for sensors whose touch ring signal is broken or not connected and that therefore always run with "Ignore touch ring".
+- Needs firmware and file system image (`spiffs.bin`).

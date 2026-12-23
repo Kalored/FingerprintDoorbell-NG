@@ -47,7 +47,7 @@ SAMPLE = dict(
     RADAR_PIN_OPTIONS=options([(str(p), 'GPIO %d' % p) for p in (25, 26, 27, 32, 33, 34, 35)], '32'),
     GPIO_RX_OPTIONS=options(GPIO, '16'), GPIO_TX_OPTIONS=options(GPIO, '17'), GPIO_TOUCH_OPTIONS=options([('5', 'GPIO 5')] + GPIO, '5'),
     GPIO_BELL_OPTIONS=options(GPIO, '19'), GPIO_OPENER_OPTIONS=options(GPIO, '23'),
-    TOUCH_RING_ACTIVE_COLOR_2='selected', TOUCH_RING_ACTIVE_SEQUENCE_1='checked', SCAN_COLOR_1='selected', MATCH_COLOR_3='selected',
+    TOUCH_RING_ACTIVE_COLOR_2='selected', TOUCH_RING_ACTIVE_SEQUENCE_1='checked', IGNORE_RING_COLOR_2='selected', IGNORE_RING_SEQUENCE_3='checked', SCAN_COLOR_1='selected', MATCH_COLOR_3='selected',
     MQTT_PORT='1883', MQTT_ROOTTOPIC='fingerprintDoorbell', MQTT_CLIENTID='FingerprintDoorbell', MQTT_KEEPALIVE='15',
     HA_DISCOVERY='checked', MQTT_RETAIN='', MQTT_PUBLISHLOG='checked', PAYLOAD_ON='on', PAYLOAD_OFF='off',
     T_LWT='LWT', T_RING='ring', T_MATCHID='matchId', T_MATCHNAME='matchName', T_MATCHCONF='matchConfidence',

@@ -76,6 +76,8 @@ private:
 
   uint8_t touchRingActiveColor = 2;
   uint8_t touchRingActiveSequence = 1;
+  uint8_t ignoreRingColor = FINGERPRINT_LED_BLUE; // idle light while the touch ring is ignored
+  uint8_t ignoreRingSequence = FINGERPRINT_LED_ON;
   uint8_t scanColor = 1;
   uint8_t matchColor = 2;
 
@@ -112,7 +114,7 @@ public:
   String getPairingCode();
   bool setPairingCode(String pairingCode);
 
-  void configTouchRingActive(uint8_t color, uint8_t sequence, uint8_t scanColor, uint8_t matchColor);
+  void configTouchRingActive(uint8_t color, uint8_t sequence, uint8_t scanColor, uint8_t matchColor, uint8_t ignoreColor, uint8_t ignoreSequence);
   bool deleteAll();
 
   // template transfer for backup/restore

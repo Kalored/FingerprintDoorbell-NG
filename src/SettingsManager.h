@@ -63,6 +63,8 @@ struct AppSettings
   String sensorPairingCode = "";
   int8_t touchRingActiveColor = 2;
   int8_t touchRingActiveSequence = 1;
+  int8_t ignoreRingColor = 2;    // idle light while "Ignore touch ring" is on (default: blue, on)
+  int8_t ignoreRingSequence = 3;
   int8_t scanColor = 1;
   int8_t matchColor = 3;
   bool sensorPairingValid = false;

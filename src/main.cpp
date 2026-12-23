@@ -28,7 +28,7 @@ enum class Mode
   restore
 };
 
-const char *VersionInfo = "0.13.1";
+const char *VersionInfo = "0.13.2";
 
 // ===================================================================================================================
 // Caution: below are not the credentials for connecting to your home network, they are for the Access Point mode!!!
@@ -921,6 +921,14 @@ String processor(const String &var)
   {
     return htmlEscape(settingsManager.getAppSettings().timezone);
   }
+  else if (var.startsWith("IGNORE_RING_COLOR_"))
+  {
+    return (settingsManager.getAppSettings().ignoreRingColor == var.substring(18).toInt()) ? Selected : "";
+  }
+  else if (var.startsWith("IGNORE_RING_SEQUENCE_"))
+  {
+    return (settingsManager.getAppSettings().ignoreRingSequence == var.substring(21).toInt()) ? Checked : "";
+  }
   else if (var == "TOUCH_RING_ACTIVE_COLOR_1")
   {
     return (settingsManager.getAppSettings().touchRingActiveColor == 1) ? Selected : "";
@@ -1454,6 +1462,10 @@ void startWebserver()
         settings.radarLedWake = request->hasArg("radar_led_wake");
         settings.touchRingActiveColor = request->arg("touchRingActiveColor").toInt();
         settings.touchRingActiveSequence = request->arg("touchRingActiveSequence").toInt();
+        if (request->hasArg("ignoreRingColor"))
+          settings.ignoreRingColor = request->arg("ignoreRingColor").toInt();
+        if (request->hasArg("ignoreRingSequence"))
+          settings.ignoreRingSequence = request->arg("ignoreRingSequence").toInt();
         settings.scanColor = request->arg("scanColor").toInt();
         settings.matchColor = request->arg("matchColor").toInt();
         settingsManager.saveAppSettings(settings);
@@ -2540,7 +2552,7 @@ void applySettings()
   else
     updateServer.updateCredentials(webServerUser, settings.webPassword);
   if (fingerManager.connected)
-    fingerManager.configTouchRingActive(settings.touchRingActiveColor, settings.touchRingActiveSequence, settings.scanColor, settings.matchColor);
+    fingerManager.configTouchRingActive(settings.touchRingActiveColor, settings.touchRingActiveSequence, settings.scanColor, settings.matchColor, settings.ignoreRingColor, settings.ignoreRingSequence);
   updateNightMode();
   updateLedSuppression();
   if (fingerManager.connected)
@@ -2605,7 +2617,7 @@ void onSensorRestored(unsigned long now)
   sensorPingFails = 0;
   sensorStateSinceMillis = now;
   const AppSettings &settings = settingsManager.getAppSettings();
-  fingerManager.configTouchRingActive(settings.touchRingActiveColor, settings.touchRingActiveSequence, settings.scanColor, settings.matchColor);
+  fingerManager.configTouchRingActive(settings.touchRingActiveColor, settings.touchRingActiveSequence, settings.scanColor, settings.matchColor, settings.ignoreRingColor, settings.ignoreRingSequence);
   updateLedSuppression();
   fingerManager.setLedRingReady();
   notifyClients("Fingerprint sensor connected.");
@@ -2922,7 +2934,7 @@ void setup()
     }
     if (fingerManager.connected)
     {
-      fingerManager.configTouchRingActive(settingsManager.getAppSettings().touchRingActiveColor, settingsManager.getAppSettings().touchRingActiveSequence, settingsManager.getAppSettings().scanColor, settingsManager.getAppSettings().matchColor);
+      fingerManager.configTouchRingActive(settingsManager.getAppSettings().touchRingActiveColor, settingsManager.getAppSettings().touchRingActiveSequence, settingsManager.getAppSettings().scanColor, settingsManager.getAppSettings().matchColor, settingsManager.getAppSettings().ignoreRingColor, settingsManager.getAppSettings().ignoreRingSequence);
       updateLedSuppression();
       fingerManager.setLedRingReady();
     }

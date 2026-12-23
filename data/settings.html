@@ -194,6 +194,41 @@
 				</div>
 			</div>
 			<div class="form-group">
+				<label for="ignoreRingColor" class="col-md-4 control-label">Touch ring ignored: LED Color <span class="tip" tabindex="0" data-tip="Light of the ring while &quot;Ignore touch ring&quot; is on. Not all versions of the R503 sensor support all colors.">i</span></label>
+				<div class="col-md-4">
+					<select id="ignoreRingColor" name="ignoreRingColor" class="select form-control">
+						<option value="1" %IGNORE_RING_COLOR_1%>Red</option>
+						<option value="2" %IGNORE_RING_COLOR_2%>Blue</option>
+						<option value="3" %IGNORE_RING_COLOR_3%>Purple</option>
+						<option value="4" %IGNORE_RING_COLOR_4%>Green</option>
+						<option value="5" %IGNORE_RING_COLOR_5%>Yellow</option>
+						<option value="6" %IGNORE_RING_COLOR_6%>Cyan</option>
+						<option value="7" %IGNORE_RING_COLOR_7%>White</option>
+					</select>
+				</div>
+			</div>
+			<div class="form-group">
+				<label for="ignoreRingSequence" class="col-md-4 control-label">Touch ring ignored: LED Sequence</label>
+				<div class="col-md-4">
+					<label class="radio-inline">
+						<input type="radio" name="ignoreRingSequence" value="4" %IGNORE_RING_SEQUENCE_4%>
+						Off
+					</label>
+					<label class="radio-inline">
+						<input type="radio" name="ignoreRingSequence" value="3" %IGNORE_RING_SEQUENCE_3%>
+						On
+					</label>
+					<label class="radio-inline">
+						<input type="radio" name="ignoreRingSequence" value="1" %IGNORE_RING_SEQUENCE_1%>
+						Breath
+					</label>
+					<label class="radio-inline">
+						<input type="radio" name="ignoreRingSequence" value="2" %IGNORE_RING_SEQUENCE_2%>
+						Blink
+					</label>
+				</div>
+			</div>
+			<div class="form-group">
 				<label for="scanColor" class="col-md-4 control-label">Scan fingerprint: LED Color <span class="tip" tabindex="0" data-tip="Not all versions of the R503 sensor supports all colors. Older ones only red, blue and purple!">i</span></label>
 				<div class="col-md-4">
 					<select id="scanColor" name="scanColor" class="select form-control">

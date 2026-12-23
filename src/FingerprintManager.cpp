@@ -677,7 +677,7 @@ void FingerprintManager::setLedRingReady()
   else if (!ignoreTouchRing)
     finger.LEDcontrol(touchRingActiveSequence, 250, touchRingActiveColor);
   else
-    finger.LEDcontrol(FINGERPRINT_LED_ON, 0, FINGERPRINT_LED_BLUE); // just an indicator for me to see if touch ring is active or not
+    finger.LEDcontrol(ignoreRingSequence, 250, ignoreRingColor); // own idle light, shows that the touch ring is ignored
 }
 
 bool FingerprintManager::getRingPinTouched()
@@ -715,8 +715,8 @@ void FingerprintManager::getRingState(uint8_t &color, uint8_t &sequence, String 
   }
   else
   {
-    color = FINGERPRINT_LED_BLUE;
-    sequence = FINGERPRINT_LED_ON;
+    color = ignoreRingSequence == FINGERPRINT_LED_OFF ? 0 : ignoreRingColor;
+    sequence = ignoreRingSequence;
     reason = "touch ring is ignored, scanning without ring signal";
   }
 }
@@ -986,8 +986,10 @@ void FingerprintManager::setFingerName(int id, const String &name)
   }
 }
 
-void FingerprintManager::configTouchRingActive(uint8_t color, uint8_t sequence, uint8_t scanColor, uint8_t matchColor)
+void FingerprintManager::configTouchRingActive(uint8_t color, uint8_t sequence, uint8_t scanColor, uint8_t matchColor, uint8_t ignoreColor, uint8_t ignoreSequence)
 {
+  this->ignoreRingColor = ignoreColor;
+  this->ignoreRingSequence = ignoreSequence;
   this->touchRingActiveColor = color;
   this->touchRingActiveSequence = sequence;
   this->scanColor = scanColor;
